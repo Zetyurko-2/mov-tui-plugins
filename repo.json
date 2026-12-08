@@ -185,7 +185,7 @@
       ],
       "description": "APIBay (TPB) - Video torrents for movies, TV series & Asian dramas",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/apibay.js",
-      "sha256": "59fd525889bd4454274a68c792d5051fbee32d948df6972d6d4f1d5dc38cc80c"
+      "sha256": "76eb2f74c8922d34e8be5ec2052988ea2cd901161d5ea7553f9b1fd58ec86423"
     },
     {
       "apiVersion": 1,
@@ -228,7 +228,7 @@
       ],
       "description": "Knaben Multi-Tracker - Aggregated movie, series & drama torrents (TPB, 1337x, Nyaa, RuTracker)",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/knaben.js",
-      "sha256": "7338ffb48df902f45d025f8f6164d56d414a786cfec9849350c68e0b2ba13603"
+      "sha256": "992d746debe8b4ebf3a2c0e1113f2045fe7dfaf729d7b11d5a7957780e8ff724"
     },
     {
       "apiVersion": 1,
@@ -273,7 +273,7 @@
       ],
       "description": "Torrents-CSV - DHT-indexed torrents for movies, TV series & Asian dramas",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/torrentscsv.js",
-      "sha256": "bc9d24986b7ebc6f363161999158ace55b3ec4857a3fe67e6c8d3a682f113b64"
+      "sha256": "52b93049be57554db368871010051e823a08d89168a24941bf6e855ecf016789"
     },
     {
       "apiVersion": 1,
@@ -301,7 +301,7 @@
       ],
       "description": "YTS Torrents - High-seeder HD/4K movie torrents via YTS API",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/yts.js",
-      "sha256": "904062e562991f77978eccac3db51034a664dd69ba00a6f03294222b7cf3fbda"
+      "sha256": "8889529a7afa553e0747dd5a115088363d4b372c2313201bacd62605e7bb6b4b"
     },
     {
       "apiVersion": 1,
@@ -315,7 +315,7 @@
       ],
       "description": "EZTV Torrents - TV series & K-Drama episode/season torrents via EZTV API",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/series/eztv.js",
-      "sha256": "a41bdde1eb8c4497ec932527e66a7f206a8af381c735cfc44576181e51d5cea7"
+      "sha256": "18c7b5efa6c582b77d3b0f5c7f1f02ccb4b79964f91ee732a0a3f516d9fe4b62"
     },
     {
       "apiVersion": 1,
