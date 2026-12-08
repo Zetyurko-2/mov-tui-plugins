@@ -1,0 +1,40 @@
+name: Build repo.json
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/**"
+      - "extractors/**"
+      - "repo.config.json"
+      - "scripts/build_repo.py"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate repo.json
+        env:
+          REPO_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/main
+        run: python scripts/build_repo.py
+
+      - name: Commit updated repo.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add repo.json
+          if git diff --cached --quiet; then
+            echo "repo.json is already up to date"
+          else
+            git commit -m "chore: update repo.json"
+            git push
+          fi

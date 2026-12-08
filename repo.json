@@ -1,0 +1,336 @@
+{
+  "name": "mov-tui Community Plugins",
+  "description": "Categorized plugins (movie, series, anime, drama) and extractors for mov-tui",
+  "manifestVersion": 1,
+  "plugins": [
+    {
+      "apiVersion": 1,
+      "id": "anikage",
+      "name": "AniKage (Multi-Sub)",
+      "version": "1.0.0",
+      "lang": "en",
+      "categories": [
+        "anime"
+      ],
+      "description": "AniKage (anikage.cc) - Multi-Sub (.ass/.srt) & Dub HLS anime streaming via AniKage API (adapted from CineStream)",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/anikage.js",
+      "sha256": "9d66c623578fb6df9e7f790f654513e9600940fef50dd4d906ee6f24bbec6cad"
+    },
+    {
+      "apiVersion": 1,
+      "id": "animo",
+      "name": "4Animo (Soft-Sub)",
+      "version": "1.0.0",
+      "lang": "en",
+      "categories": [
+        "anime"
+      ],
+      "description": "4Animo (NovusCloud) - Soft-sub (.ass/.vtt) HLS anime streaming (Sub & Dub) via AniList metadata",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/animo.js",
+      "sha256": "078e4fc83f5f63d90ce962b5d0f07415d4f5180895f043d5a00d0ca84d399792"
+    },
+    {
+      "apiVersion": 1,
+      "id": "kickassanime",
+      "name": "KickAssAnime",
+      "version": "1.0.0",
+      "lang": "en",
+      "categories": [
+        "anime"
+      ],
+      "description": "KickAssAnime (kaa.lt) - Soft-sub HLS/DASH anime streaming via CatStream/VidStreaming/BirdStream",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/kickassanime.js",
+      "sha256": "d3c534e8b275e77e3136353c6d9afe889fe9c374cf3acfdada173258a28c765f"
+    },
+    {
+      "apiVersion": 1,
+      "id": "megaplay",
+      "name": "MegaPlay",
+      "version": "1.0.0",
+      "lang": "en",
+      "categories": [
+        "anime"
+      ],
+      "description": "MegaPlay (megaplay.buzz) - Soft-sub (.vtt) HLS anime streaming (Sub & Dub) via MAL/AniList metadata",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/megaplay.js",
+      "sha256": "d14943431f6153f429b49397bcff8e7d68b2cf752d4bf2e90bb8166393c40609"
+    },
+    {
+      "apiVersion": 1,
+      "id": "mynimeku",
+      "name": "MyNimeKu (Sub Indo)",
+      "version": "1.0.0",
+      "lang": "id",
+      "categories": [
+        "anime"
+      ],
+      "description": "MyNimeKu - Anime Subtitle Indonesia dengan MP4 direct player (CLOUD/DRIVE/PROXY)",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/mynimeku.js",
+      "sha256": "08937df295dc76097fc7a514785681ef3ed4219e5126235ed0f8168fa7927741"
+    },
+    {
+      "apiVersion": 1,
+      "id": "nekobt",
+      "name": "nekoBT",
+      "version": "1.1.0",
+      "lang": "multi",
+      "categories": [
+        "anime"
+      ],
+      "description": "nekoBT - High-quality multi-audio/multi-sub anime torrents via structured Media API",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/nekobt.js",
+      "sha256": "77faa912adbe25acd99ad21e72869dc6433cee0da2268b25737b5f06a832c1bf"
+    },
+    {
+      "apiVersion": 1,
+      "id": "otakudesu",
+      "name": "Otakudesu (Sub Indo)",
+      "version": "1.0.0",
+      "lang": "id",
+      "categories": [
+        "anime"
+      ],
+      "description": "Otakudesu - Anime Subtitle Indonesia dengan direct MP4 stream (desustream/ondesu/blogger)",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/otakudesu.js",
+      "sha256": "b6f62af54b172647b3124ea7b7e689bb4abaab5e5edebe4b7a637e9aed97a379"
+    },
+    {
+      "apiVersion": 1,
+      "id": "reanime",
+      "name": "Re:Anime",
+      "version": "1.0.0",
+      "lang": "en",
+      "categories": [
+        "anime"
+      ],
+      "description": "Re:Anime - 1080p HLS anime streaming (Sub & Dub) with soft subtitles via AniList metadata",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/reanime.js",
+      "sha256": "f5b9adf3e8e6242f46334f8f5372247ee04a42a7983937a7cade6c4f561cbf26"
+    },
+    {
+      "apiVersion": 1,
+      "id": "seadex",
+      "name": "SeaDex (Releases.moe)",
+      "version": "1.1.0",
+      "lang": "en",
+      "categories": [
+        "anime"
+      ],
+      "description": "SeaDex (releases.moe) - Curated best anime torrent releases paired with AniList metadata",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/seadex.js",
+      "sha256": "6a4010d72e9f1c93e798e6b443d7afca3bc4e6746e6eff57420abddfb9fad7a9"
+    },
+    {
+      "apiVersion": 1,
+      "id": "subsplease",
+      "name": "SubsPlease",
+      "version": "1.1.0",
+      "lang": "en",
+      "categories": [
+        "anime"
+      ],
+      "description": "SubsPlease - Anime torrent releases (480p/720p/1080p magnets) via official JSON API",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/subsplease.js",
+      "sha256": "0dcbd0ddc93b955a320663fed3e6c4d03cca7ad0d664e1b00d71af1036123817"
+    },
+    {
+      "apiVersion": 1,
+      "id": "tsukihime",
+      "name": "TsukiHime (Nyaa/nekoBT/TT)",
+      "version": "1.1.0",
+      "lang": "en",
+      "categories": [
+        "anime"
+      ],
+      "description": "TsukiHime - Multi-tracker anime torrent aggregator (Nyaa, nekoBT, TokyoToshokan) with AniList metadata",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/tsukihime.js",
+      "sha256": "9bb282484d5e5627487a8152675c65b86b126d1dff9fc6289c1cef873d12f2d8"
+    },
+    {
+      "apiVersion": 1,
+      "id": "kisskh",
+      "name": "KissKH",
+      "version": "1.0.1",
+      "lang": "multi",
+      "categories": [
+        "drama"
+      ],
+      "description": "Asian drama provider via kisskh.do API (ported from Sora-Modules)",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/drama/kisskh.js",
+      "sha256": "ce0b5b1d2fcfdd53538b6b49ae531069d9cc9b4e147847441283a4e167063f50"
+    },
+    {
+      "apiVersion": 1,
+      "id": "onetouchtv",
+      "name": "OneTouchTV",
+      "version": "1.0.0",
+      "lang": "en",
+      "categories": [
+        "drama"
+      ],
+      "description": "Asian drama direct stream provider via OneTouchTV API",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/drama/onetouchtv.js",
+      "sha256": "44a73223771b69770fb03b92127ef7f995ebf22bb00fa3bd82c6ca7c8c1fe215"
+    },
+    {
+      "apiVersion": 1,
+      "id": "apibay",
+      "name": "APIBay (TPB)",
+      "version": "1.0.0",
+      "lang": "multi",
+      "categories": [
+        "movie",
+        "series",
+        "drama"
+      ],
+      "description": "APIBay (TPB) - Video torrents for movies, TV series & Asian dramas",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/apibay.js",
+      "sha256": "59fd525889bd4454274a68c792d5051fbee32d948df6972d6d4f1d5dc38cc80c"
+    },
+    {
+      "apiVersion": 1,
+      "id": "cinejoy",
+      "name": "Cinejoy",
+      "version": "1.0.0",
+      "lang": "en",
+      "categories": [
+        "movie",
+        "series",
+        "drama"
+      ],
+      "description": "Cinejoy (cinejoy.pk / api.wing.st) - Multi-server soft-sub HLS movies, TV series & K-Drama",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/cinejoy.js",
+      "sha256": "5501fcbbe46f57e78b8e4bf06e00e6f0aaeec725da976f59fdbc1cc556945a59"
+    },
+    {
+      "apiVersion": 1,
+      "id": "internet-archive",
+      "name": "Internet Archive",
+      "version": "1.0.0",
+      "lang": "en",
+      "categories": [
+        "movie"
+      ],
+      "description": "Public domain feature films via official Internet Archive API",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/internet_archive.js",
+      "sha256": "381c98310b3c68705c93962e91f3f902e112141d3818987427d0fd3722802cd7"
+    },
+    {
+      "apiVersion": 1,
+      "id": "knaben",
+      "name": "Knaben Multi-Tracker",
+      "version": "1.0.0",
+      "lang": "multi",
+      "categories": [
+        "movie",
+        "series",
+        "drama"
+      ],
+      "description": "Knaben Multi-Tracker - Aggregated movie, series & drama torrents (TPB, 1337x, Nyaa, RuTracker)",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/knaben.js",
+      "sha256": "7338ffb48df902f45d025f8f6164d56d414a786cfec9849350c68e0b2ba13603"
+    },
+    {
+      "apiVersion": 1,
+      "id": "meowtv",
+      "name": "MeowTV",
+      "version": "1.0.0",
+      "lang": "en",
+      "categories": [
+        "movie",
+        "series",
+        "drama"
+      ],
+      "description": "MeowTV (meowtv.ru) - Multi-server soft-sub HLS movies & TV series via TMDB/Cinemeta",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/meowtv.js",
+      "sha256": "b206b934f1d87802ed145c0c6d02b42540a7f7afbdd88068a742c8c4438f1814"
+    },
+    {
+      "apiVersion": 1,
+      "id": "moviebox",
+      "name": "MovieBox",
+      "version": "1.0.0",
+      "lang": "multi",
+      "categories": [
+        "movie",
+        "series",
+        "drama"
+      ],
+      "description": "Movies, TV series & Asian dramas direct stream provider via MovieBox API",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/moviebox.js",
+      "sha256": "5336c6082421eb244cc8d7b3b6c04b3b304cf72efb4ad612d5bdc3cde649ff15"
+    },
+    {
+      "apiVersion": 1,
+      "id": "torrentscsv",
+      "name": "Torrents-CSV",
+      "version": "1.0.0",
+      "lang": "multi",
+      "categories": [
+        "movie",
+        "series",
+        "drama"
+      ],
+      "description": "Torrents-CSV - DHT-indexed torrents for movies, TV series & Asian dramas",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/torrentscsv.js",
+      "sha256": "bc9d24986b7ebc6f363161999158ace55b3ec4857a3fe67e6c8d3a682f113b64"
+    },
+    {
+      "apiVersion": 1,
+      "id": "vidlink",
+      "name": "VidLink",
+      "version": "1.0.0",
+      "lang": "en",
+      "categories": [
+        "movie",
+        "series",
+        "drama"
+      ],
+      "description": "Movies & TV series direct stream provider via VidLink + Cinemeta",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/vidlink.js",
+      "sha256": "349c19f19723c6bec8a6e58c3981fda63bb963244675397fc262fc01b84c2f43"
+    },
+    {
+      "apiVersion": 1,
+      "id": "yts",
+      "name": "YTS Torrents",
+      "version": "1.0.0",
+      "lang": "en",
+      "categories": [
+        "movie"
+      ],
+      "description": "YTS Torrents - High-seeder HD/4K movie torrents via YTS API",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/yts.js",
+      "sha256": "904062e562991f77978eccac3db51034a664dd69ba00a6f03294222b7cf3fbda"
+    },
+    {
+      "apiVersion": 1,
+      "id": "eztv",
+      "name": "EZTV Torrents",
+      "version": "1.0.0",
+      "lang": "en",
+      "categories": [
+        "series",
+        "drama"
+      ],
+      "description": "EZTV Torrents - TV series & K-Drama episode/season torrents via EZTV API",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/series/eztv.js",
+      "sha256": "a41bdde1eb8c4497ec932527e66a7f206a8af381c735cfc44576181e51d5cea7"
+    },
+    {
+      "apiVersion": 1,
+      "id": "streamcloud",
+      "name": "StreamCloud",
+      "version": "1.0.0",
+      "lang": "de",
+      "categories": [
+        "series",
+        "movie"
+      ],
+      "description": "Movies & TV series via streamcloud.sx API (ported from Sora-Modules)",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/series/streamcloud.js",
+      "sha256": "05750d796ece90ed74536510390d41a99225e4d7c15d307f41d37655cf481bd0"
+    }
+  ],
+  "extractors": []
+}

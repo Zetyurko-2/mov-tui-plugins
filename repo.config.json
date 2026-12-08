@@ -1,0 +1,6 @@
+{
+  "name": "mov-tui Community Plugins",
+  "description": "Categorized plugins (movie, series, anime, drama) and extractors for mov-tui",
+  "manifestVersion": 1,
+  "baseUrl": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main"
+}
