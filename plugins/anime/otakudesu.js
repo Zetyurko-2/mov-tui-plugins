@@ -1,4 +1,4 @@
-// @description Otakudesu - Anime Subtitle Indonesia dengan direct MP4 stream (desustream/ondesu/blogger)
+// @description Otakudesu - Indonesian hardsub anime via direct MP4 stream (desustream/ondesu/blogger)
 
 (function () {
   var BASE_URL = "https://otakudesu.blog";
@@ -123,6 +123,7 @@
         quality: q || qualityNum || 480,
         server: "Otakudesu " + (mirrorLabel || "Desustream") + " (Sub Indo)",
         format: isM3u8 ? "hls" : "mp4",
+        hardsub: true,
         headers: {
           "User-Agent": UA,
           "Referer": referer || iframeUrl
@@ -174,7 +175,7 @@
     apiVersion: 1,
     id: "otakudesu",
     name: "Otakudesu (Sub Indo)",
-    version: "1.0.0",
+    version: "1.0.1",
     lang: "id",
     categories: ["anime"],
     capabilities: { home: true },

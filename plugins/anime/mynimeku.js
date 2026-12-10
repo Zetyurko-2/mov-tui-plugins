@@ -1,4 +1,4 @@
-// @description MyNimeKu - Anime Subtitle Indonesia dengan MP4 direct player (CLOUD/DRIVE/PROXY)
+// @description MyNimeKu - Indonesian hardsub anime via direct MP4 player (CLOUD/DRIVE/PROXY)
 
 (function () {
   var BASE_URL = "https://www.mynimeku.com";
@@ -41,7 +41,7 @@
     apiVersion: 1,
     id: "mynimeku",
     name: "MyNimeKu (Sub Indo)",
-    version: "1.0.0",
+    version: "1.0.1",
     lang: "id",
     categories: ["anime"],
     capabilities: { home: true },
@@ -248,6 +248,7 @@
           qualityLabel: res ? (res + "p") : "Auto",
           server: host,
           format: "mp4",
+          hardsub: true,
           headers: {
             "Referer": BASE_URL + "/"
           }

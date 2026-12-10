@@ -18,6 +18,19 @@
     },
     {
       "apiVersion": 1,
+      "id": "animeindo",
+      "name": "AnimeIndo (Hardsub ID)",
+      "version": "1.0.0",
+      "lang": "id",
+      "categories": [
+        "anime"
+      ],
+      "description": "AnimeIndo (anime-indo.lol) - Indonesian hardsub anime archive via GoogleVideo direct MP4 CDN",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/animeindo.js",
+      "sha256": "d06bd39c16b584f91635fd7f75b371cb41cf266b473e1fa4a20624ccb34001f2"
+    },
+    {
+      "apiVersion": 1,
       "id": "animo",
       "name": "4Animo (Soft-Sub)",
       "version": "1.0.0",
@@ -44,6 +57,19 @@
     },
     {
       "apiVersion": 1,
+      "id": "kuramanime",
+      "name": "Kuramanime (Hardsub ID)",
+      "version": "1.0.0",
+      "lang": "id",
+      "categories": [
+        "anime"
+      ],
+      "description": "Kuramanime (kuramanime.ing) - Indonesian hardsub anime via KuramaDrive direct MP4 (360p-1080p)",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/kuramanime.js",
+      "sha256": "0690419e4988b79fa5053ea414a1f69dddb7cbafa000bfbcbeba96c5995a2d81"
+    },
+    {
+      "apiVersion": 1,
       "id": "megaplay",
       "name": "MegaPlay",
       "version": "1.0.0",
@@ -59,14 +85,14 @@
       "apiVersion": 1,
       "id": "mynimeku",
       "name": "MyNimeKu (Sub Indo)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "lang": "id",
       "categories": [
         "anime"
       ],
-      "description": "MyNimeKu - Anime Subtitle Indonesia dengan MP4 direct player (CLOUD/DRIVE/PROXY)",
+      "description": "MyNimeKu - Indonesian hardsub anime via direct MP4 player (CLOUD/DRIVE/PROXY)",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/mynimeku.js",
-      "sha256": "08937df295dc76097fc7a514785681ef3ed4219e5126235ed0f8168fa7927741"
+      "sha256": "b2d2d3e40cd28b5a70ff2cedb8f9dd5fc538de80db1b2fd4a8e474aaa4ec4a47"
     },
     {
       "apiVersion": 1,
@@ -85,14 +111,14 @@
       "apiVersion": 1,
       "id": "otakudesu",
       "name": "Otakudesu (Sub Indo)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "lang": "id",
       "categories": [
         "anime"
       ],
-      "description": "Otakudesu - Anime Subtitle Indonesia dengan direct MP4 stream (desustream/ondesu/blogger)",
+      "description": "Otakudesu - Indonesian hardsub anime via direct MP4 stream (desustream/ondesu/blogger)",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/otakudesu.js",
-      "sha256": "b6f62af54b172647b3124ea7b7e689bb4abaab5e5edebe4b7a637e9aed97a379"
+      "sha256": "adb6a1b3a07509865306784a5a0a5df3247b4901d027b61da295983897a5e606"
     },
     {
       "apiVersion": 1,
@@ -106,6 +132,19 @@
       "description": "Re:Anime - 1080p HLS anime streaming (Sub & Dub) with soft subtitles via AniList metadata",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/reanime.js",
       "sha256": "f5b9adf3e8e6242f46334f8f5372247ee04a42a7983937a7cade6c4f561cbf26"
+    },
+    {
+      "apiVersion": 1,
+      "id": "samehadaku",
+      "name": "Samehadaku (Sub Indo)",
+      "version": "1.0.0",
+      "lang": "id",
+      "categories": [
+        "anime"
+      ],
+      "description": "Samehadaku (samehadaku.how) - Indonesian subtitle anime via Filedon direct MP4/MKV streams",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/samehadaku.js",
+      "sha256": "54c049f9cd95799c282a7d883ce71c15eae8ae7d64ca26df2adf884502409bb3"
     },
     {
       "apiVersion": 1,
@@ -158,6 +197,20 @@
       "description": "Asian drama provider via kisskh.do API (ported from Sora-Modules)",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/drama/kisskh.js",
       "sha256": "ce0b5b1d2fcfdd53538b6b49ae531069d9cc9b4e147847441283a4e167063f50"
+    },
+    {
+      "apiVersion": 1,
+      "id": "layarasia",
+      "name": "LayarAsia (Hardsub ID)",
+      "version": "1.0.0",
+      "lang": "id",
+      "categories": [
+        "drama",
+        "movie"
+      ],
+      "description": "LayarAsia (layar.asia) - Indonesian 1080p hardsub Asian dramas and movies via lplaygo/bysesukior HLS",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/drama/layarasia.js",
+      "sha256": "ed80d9b69b68ca8c9c5cbf7b648d7bd34879678eccf226c6bb74c6921bf4a4b7"
     },
     {
       "apiVersion": 1,
@@ -232,6 +285,21 @@
     },
     {
       "apiVersion": 1,
+      "id": "lk21",
+      "name": "LK21 (Hardsub ID)",
+      "version": "1.0.0",
+      "lang": "id",
+      "categories": [
+        "movie",
+        "series",
+        "drama"
+      ],
+      "description": "LK21 & NontonDrama (lk21.de) - Indonesian hardsub movies, TV series, and Asian dramas via playcdn.de HLS",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/lk21.js",
+      "sha256": "ffca89cc396caa376e423358f0200de1477d81ad1955256ccc8387e65794a61c"
+    },
+    {
+      "apiVersion": 1,
       "id": "meowtv",
       "name": "MeowTV",
       "version": "1.0.0",
@@ -259,6 +327,21 @@
       "description": "Movies, TV series & Asian dramas direct stream provider via MovieBox API",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/moviebox.js",
       "sha256": "5336c6082421eb244cc8d7b3b6c04b3b304cf72efb4ad612d5bdc3cde649ff15"
+    },
+    {
+      "apiVersion": 1,
+      "id": "ngefilm21",
+      "name": "Ngefilm21 (Hardsub ID)",
+      "version": "1.0.0",
+      "lang": "id",
+      "categories": [
+        "movie",
+        "series",
+        "drama"
+      ],
+      "description": "Ngefilm21 (ngefilm.site) - Indonesian hardsub movies, TV series, and K-Drama via Morencius HLS",
+      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/ngefilm21.js",
+      "sha256": "65093c7898509f7383318afa225ad3cfaab66aa5d4e7c3c751f33edf8f19faf9"
     },
     {
       "apiVersion": 1,
