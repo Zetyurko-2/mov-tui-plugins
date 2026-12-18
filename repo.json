@@ -20,14 +20,14 @@
       "apiVersion": 1,
       "id": "animeindo",
       "name": "AnimeIndo (Hardsub ID)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "lang": "id",
       "categories": [
         "anime"
       ],
-      "description": "AnimeIndo (anime-indo.lol) - Indonesian hardsub anime archive via GoogleVideo direct MP4 CDN",
+      "description": "AnimeIndo (anime-indo.lol) - Indonesian hardsub anime archive via HLS/MP4 CDN",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/animeindo.js",
-      "sha256": "d06bd39c16b584f91635fd7f75b371cb41cf266b473e1fa4a20624ccb34001f2"
+      "sha256": "3e4b63d827c8361c94dcc038328a0bdd200514666e3e4746ccc765f560b25c92"
     },
     {
       "apiVersion": 1,
@@ -46,27 +46,27 @@
       "apiVersion": 1,
       "id": "kickassanime",
       "name": "KickAssAnime",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "lang": "en",
       "categories": [
         "anime"
       ],
-      "description": "KickAssAnime (kaa.lt) - Soft-sub HLS/DASH anime streaming via CatStream/VidStreaming/BirdStream",
+      "description": "KickAssAnime (kaa.al) - Soft-sub HLS/DASH anime streaming via CatStream/VidStreaming/BirdStream",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/kickassanime.js",
-      "sha256": "d3c534e8b275e77e3136353c6d9afe889fe9c374cf3acfdada173258a28c765f"
+      "sha256": "6a7538f7e9ecaac3d1e0820b6633126ef3a345d1964ae2f5d048897534471cef"
     },
     {
       "apiVersion": 1,
       "id": "kuramanime",
       "name": "Kuramanime (Hardsub ID)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "lang": "id",
       "categories": [
         "anime"
       ],
-      "description": "Kuramanime (kuramanime.ing) - Indonesian hardsub anime via KuramaDrive direct MP4 (360p-1080p)",
+      "description": "Kuramanime (kuramanime.bet) - Indonesian hardsub anime via KuramaDrive direct MP4 (360p-1080p)",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/kuramanime.js",
-      "sha256": "0690419e4988b79fa5053ea414a1f69dddb7cbafa000bfbcbeba96c5995a2d81"
+      "sha256": "e50c63ca07f86ee65d4114248d6c72cbe06e13cd45a91e14b3781e08d31670d4"
     },
     {
       "apiVersion": 1,
@@ -92,7 +92,7 @@
       ],
       "description": "MyNimeKu - Indonesian hardsub anime via direct MP4 player (CLOUD/DRIVE/PROXY)",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/mynimeku.js",
-      "sha256": "b2d2d3e40cd28b5a70ff2cedb8f9dd5fc538de80db1b2fd4a8e474aaa4ec4a47"
+      "sha256": "ea55f663b0f4bb756d7296b1163ad351587df41167ccf05b8647da06c48d8461"
     },
     {
       "apiVersion": 1,
@@ -118,7 +118,7 @@
       ],
       "description": "Otakudesu - Indonesian hardsub anime via direct MP4 stream (desustream/ondesu/blogger)",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/otakudesu.js",
-      "sha256": "adb6a1b3a07509865306784a5a0a5df3247b4901d027b61da295983897a5e606"
+      "sha256": "5c175c5ddd2b0d87d70c9f94f7359ce7b62d319436db86f206834f7c88d452d2"
     },
     {
       "apiVersion": 1,
@@ -144,7 +144,7 @@
       ],
       "description": "Samehadaku (samehadaku.how) - Indonesian subtitle anime via Filedon direct MP4/MKV streams",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/anime/samehadaku.js",
-      "sha256": "54c049f9cd95799c282a7d883ce71c15eae8ae7d64ca26df2adf884502409bb3"
+      "sha256": "6fcad402292798e0548fc542f12136eda8cd0bdad77238b8583a28e8899d6a47"
     },
     {
       "apiVersion": 1,
@@ -200,20 +200,6 @@
     },
     {
       "apiVersion": 1,
-      "id": "layarasia",
-      "name": "LayarAsia (Hardsub ID)",
-      "version": "1.0.0",
-      "lang": "id",
-      "categories": [
-        "drama",
-        "movie"
-      ],
-      "description": "LayarAsia (layar.asia) - Indonesian 1080p hardsub Asian dramas and movies via lplaygo/bysesukior HLS",
-      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/drama/layarasia.js",
-      "sha256": "ed80d9b69b68ca8c9c5cbf7b648d7bd34879678eccf226c6bb74c6921bf4a4b7"
-    },
-    {
-      "apiVersion": 1,
       "id": "onetouchtv",
       "name": "OneTouchTV",
       "version": "1.0.0",
@@ -238,7 +224,7 @@
       ],
       "description": "APIBay (TPB) - Video torrents for movies, TV series & Asian dramas",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/apibay.js",
-      "sha256": "76eb2f74c8922d34e8be5ec2052988ea2cd901161d5ea7553f9b1fd58ec86423"
+      "sha256": "59fd525889bd4454274a68c792d5051fbee32d948df6972d6d4f1d5dc38cc80c"
     },
     {
       "apiVersion": 1,
@@ -281,7 +267,7 @@
       ],
       "description": "Knaben Multi-Tracker - Aggregated movie, series & drama torrents (TPB, 1337x, Nyaa, RuTracker)",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/knaben.js",
-      "sha256": "992d746debe8b4ebf3a2c0e1113f2045fe7dfaf729d7b11d5a7957780e8ff724"
+      "sha256": "7338ffb48df902f45d025f8f6164d56d414a786cfec9849350c68e0b2ba13603"
     },
     {
       "apiVersion": 1,
@@ -296,7 +282,7 @@
       ],
       "description": "LK21 & NontonDrama (lk21.de) - Indonesian hardsub movies, TV series, and Asian dramas via playcdn.de HLS",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/lk21.js",
-      "sha256": "ffca89cc396caa376e423358f0200de1477d81ad1955256ccc8387e65794a61c"
+      "sha256": "4a8982a318d2b585afb888a7d3074260f394b50f94547f8c4e2d131c668e6d3d"
     },
     {
       "apiVersion": 1,
@@ -317,7 +303,7 @@
       "apiVersion": 1,
       "id": "moviebox",
       "name": "MovieBox",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "lang": "multi",
       "categories": [
         "movie",
@@ -326,7 +312,7 @@
       ],
       "description": "Movies, TV series & Asian dramas direct stream provider via MovieBox API",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/moviebox.js",
-      "sha256": "5336c6082421eb244cc8d7b3b6c04b3b304cf72efb4ad612d5bdc3cde649ff15"
+      "sha256": "d51e2a8dd1595f26a34d365585eb7f77c2a7d143b7d9c623fcea0eeabcfd937e"
     },
     {
       "apiVersion": 1,
@@ -341,7 +327,7 @@
       ],
       "description": "Ngefilm21 (ngefilm.site) - Indonesian hardsub movies, TV series, and K-Drama via Morencius HLS",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/ngefilm21.js",
-      "sha256": "65093c7898509f7383318afa225ad3cfaab66aa5d4e7c3c751f33edf8f19faf9"
+      "sha256": "d64f72aa35e31c79194671f4a1603852ace8bb893e95b6f47410538065996e61"
     },
     {
       "apiVersion": 1,
@@ -356,13 +342,13 @@
       ],
       "description": "Torrents-CSV - DHT-indexed torrents for movies, TV series & Asian dramas",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/torrentscsv.js",
-      "sha256": "52b93049be57554db368871010051e823a08d89168a24941bf6e855ecf016789"
+      "sha256": "bc9d24986b7ebc6f363161999158ace55b3ec4857a3fe67e6c8d3a682f113b64"
     },
     {
       "apiVersion": 1,
       "id": "vidlink",
       "name": "VidLink",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "lang": "en",
       "categories": [
         "movie",
@@ -371,7 +357,7 @@
       ],
       "description": "Movies & TV series direct stream provider via VidLink + Cinemeta",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/vidlink.js",
-      "sha256": "349c19f19723c6bec8a6e58c3981fda63bb963244675397fc262fc01b84c2f43"
+      "sha256": "f528752cf8a9e2c7fc7e5a388e00f8849dbfe3966533c7b7385ac9b7a3c70621"
     },
     {
       "apiVersion": 1,
@@ -384,7 +370,7 @@
       ],
       "description": "YTS Torrents - High-seeder HD/4K movie torrents via YTS API",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/movie/yts.js",
-      "sha256": "8889529a7afa553e0747dd5a115088363d4b372c2313201bacd62605e7bb6b4b"
+      "sha256": "904062e562991f77978eccac3db51034a664dd69ba00a6f03294222b7cf3fbda"
     },
     {
       "apiVersion": 1,
@@ -398,21 +384,7 @@
       ],
       "description": "EZTV Torrents - TV series & K-Drama episode/season torrents via EZTV API",
       "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/series/eztv.js",
-      "sha256": "18c7b5efa6c582b77d3b0f5c7f1f02ccb4b79964f91ee732a0a3f516d9fe4b62"
-    },
-    {
-      "apiVersion": 1,
-      "id": "streamcloud",
-      "name": "StreamCloud",
-      "version": "1.0.0",
-      "lang": "de",
-      "categories": [
-        "series",
-        "movie"
-      ],
-      "description": "Movies & TV series via streamcloud.sx API (ported from Sora-Modules)",
-      "url": "https://raw.githubusercontent.com/Zetyurko-2/mov-tui-plugins/main/plugins/series/streamcloud.js",
-      "sha256": "05750d796ece90ed74536510390d41a99225e4d7c15d307f41d37655cf481bd0"
+      "sha256": "a41bdde1eb8c4497ec932527e66a7f206a8af381c735cfc44576181e51d5cea7"
     }
   ],
   "extractors": []

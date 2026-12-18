@@ -1,4 +1,4 @@
-// @description AnimeIndo (anime-indo.lol) - Indonesian hardsub anime archive via GoogleVideo direct MP4 CDN
+// @description AnimeIndo (anime-indo.lol) - Indonesian hardsub anime archive via HLS/MP4 CDN
 
 (function () {
   var BASE_URL = "https://anime-indo.lol";
@@ -44,7 +44,7 @@
     apiVersion: 1,
     id: "animeindo",
     name: "AnimeIndo (Hardsub ID)",
-    version: "1.0.0",
+    version: "1.0.1",
     lang: "id",
     categories: ["anime"],
     capabilities: { home: true },
@@ -217,8 +217,13 @@
         var playerUrl = decodeEntities(el.attr("data-video") || "");
         if (!playerUrl || playerUrl.indexOf("http") !== 0) return;
         var srvName = decodeEntities(el.text()) || "AnimeIndo";
+        var originOf = function (rawUrl) {
+          var m = String(rawUrl || "").match(/^(https?:\/\/[^\/]+)/i);
+          return m ? (m[1] + "/") : rawUrl;
+        };
         var inferQuality = function (streamUrl) {
           if (streamUrl.indexOf("itag=22") !== -1 || /HD\b/i.test(srvName)) return 720;
+          if (streamUrl.indexOf(".m3u8") !== -1) return 0;
           return 480;
         };
         var pushStream = function (rawSrc, refUrl) {
@@ -229,7 +234,7 @@
           streams.push({
             url: src,
             quality: q,
-            qualityLabel: q + "p",
+            qualityLabel: q > 0 ? (q + "p") : "Auto",
             server: "AnimeIndo " + srvName,
             format: src.indexOf(".m3u8") !== -1 ? "hls" : "mp4",
             hardsub: true,
@@ -242,11 +247,13 @@
         try {
           var pBody = fetchHtml(playerUrl, epUrl);
           var pDoc = html.parse(pBody);
-          var refForStream = playerUrl.indexOf("mp4upload.com") !== -1 ? "https://www.mp4upload.com/" : playerUrl;
+          var refForStream = playerUrl.indexOf("mp4upload.com") !== -1
+            ? "https://www.mp4upload.com/"
+            : originOf(playerUrl);
           pDoc.select("video source[src], source[src]").each(function (sEl) {
             pushStream(sEl.attr("src") || "", refForStream);
           });
-          var srcRe = /src\s*:\s*[\x22\x27](https?:\/\/[^\x22\x27]+\.(?:mp4|m3u8)[^\x22\x27]*)[\x22\x27]/gi;
+          var srcRe = /(?:src|[\x22\x27]?file[\x22\x27]?)\s*:\s*[\x22\x27](https?:\/\/[^\x22\x27]+\.(?:mp4|m3u8)[^\x22\x27]*)[\x22\x27]/gi;
           var sm;
           while ((sm = srcRe.exec(pBody)) !== null) {
             pushStream(sm[1], refForStream);

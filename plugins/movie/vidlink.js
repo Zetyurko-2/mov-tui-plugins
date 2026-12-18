@@ -89,7 +89,7 @@ plugin.register({
   apiVersion: 1,
   id: "vidlink",
   name: "VidLink",
-  version: "1.0.0",
+  version: "1.0.1",
   lang: "en",
   categories: ["movie", "series", "drama"],
   capabilities: {
@@ -216,70 +216,138 @@ plugin.register({
       }
       if (se <= 0) se = 1;
       if (ep <= 0) ep = 1;
-      epUrl = VIDLINK_API + "/api/b/tv/" + encId + "/" + se + "/" + ep;
+      epUrl = VIDLINK_API + "/api/b/tv/" + encId + "/" + se + "/" + ep + "?multiLang=0";
     } else {
-      epUrl = VIDLINK_API + "/api/b/movie/" + encId;
+      epUrl = VIDLINK_API + "/api/b/movie/" + encId + "?multiLang=0";
     }
 
-    var payload = getJSON(epUrl, {
-      "Referer": VIDLINK_API + "/",
-      "Origin": VIDLINK_API
-    });
-    var streamObj = payload && payload.stream ? payload.stream : null;
-    if (!streamObj) {
-      throw new PluginError("NOT_FOUND", "No stream payload returned by VidLink");
-    }
+    var isDecoyUrl = function (rawUrl, entry) {
+      var low = String(rawUrl || "").toLowerCase();
+      if (!low || low.indexOf("http") !== 0) return true;
+      if (low.indexOf("ailok.pe") !== -1 || low.indexOf("fzmovies.") !== -1) return true;
+      if (/\.html?(?:$|[?#])/.test(low)) return true;
+      if (entry && entry.linkType === 2 && low.indexOf("hakunaymatata.com") === -1 && !/\.(?:mp4|m3u8|mpd)(?:$|[?#])/.test(low)) {
+        return true;
+      }
+      return false;
+    };
 
-    var subs = [];
-    var captions = Array.isArray(streamObj.captions) ? streamObj.captions : [];
-    for (var i = 0; i < captions.length; i++) {
-      var c = captions[i];
-      if (!c || !c.url) continue;
-      var langCode = normalizeCaptionLang(c.language || c.lang);
-      subs.push({
-        url: String(c.url),
-        lang: langCode,
-        label: String(c.language || c.label || langCode)
-      });
-    }
+    var copyHeaders = function (src) {
+      var dst = {};
+      if (!src) return dst;
+      for (var k in src) {
+        if (Object.prototype.hasOwnProperty.call(src, k) && src[k]) {
+          dst[k] = String(src[k]);
+        }
+      }
+      return dst;
+    };
+
+    var buildQualityHeaders = function (sUrl, qEntry) {
+      var hdrs = copyHeaders(qEntry && qEntry.headers);
+      if (sUrl.indexOf("bcdnxw.hakunaymatata.com") !== -1) {
+        hdrs["Referer"] = "https://123movienow.cc/";
+        hdrs["User-Agent"] = USER_AGENT;
+        return hdrs;
+      }
+      if (sUrl.indexOf("hakunaymatata.com") !== -1) {
+        return hdrs;
+      }
+      if (!hdrs["Referer"]) hdrs["Referer"] = VIDLINK_API + "/";
+      if (!hdrs["Origin"]) hdrs["Origin"] = VIDLINK_API;
+      if (!hdrs["User-Agent"]) hdrs["User-Agent"] = USER_AGENT;
+      return hdrs;
+    };
+
+    var extractFromStream = function (streamObj) {
+      if (!streamObj) return [];
+      var subs = [];
+      var captions = Array.isArray(streamObj.captions) ? streamObj.captions : [];
+      for (var i = 0; i < captions.length; i++) {
+        var c = captions[i];
+        if (!c || !c.url) continue;
+        var langCode = normalizeCaptionLang(c.language || c.lang);
+        subs.push({
+          url: String(c.url),
+          lang: langCode,
+          label: String(c.language || c.label || langCode)
+        });
+      }
+
+      var list = [];
+      if (streamObj.playlist) {
+        var plUrl = String(streamObj.playlist).trim();
+        if (!isDecoyUrl(plUrl, null)) {
+          var isDash = streamObj.type === "dash" || streamObj.deliveryType === "dash" || plUrl.toLowerCase().indexOf(".mpd") !== -1;
+          var plHdrs = copyHeaders(streamObj.playlistHeaders);
+          var hasPlaylistHdrs = Object.keys(plHdrs).length > 0;
+          if (!hasPlaylistHdrs && plUrl.indexOf("hakunaymatata.com") === -1) {
+            plHdrs["Referer"] = VIDLINK_API + "/";
+            plHdrs["Origin"] = VIDLINK_API;
+          }
+          plHdrs["User-Agent"] = USER_AGENT;
+
+          var maxQ = 0;
+          var resList = streamObj.playbackMetadata && Array.isArray(streamObj.playbackMetadata.resolutions)
+            ? streamObj.playbackMetadata.resolutions : [];
+          for (var ri = 0; ri < resList.length; ri++) {
+            var rq = parseInt(resList[ri], 10) || 0;
+            if (rq > maxQ) maxQ = rq;
+          }
+          list.push({
+            url: plUrl,
+            quality: maxQ,
+            qualityLabel: maxQ > 0 ? (maxQ + "p") : "Auto",
+            server: "VidLink",
+            format: isDash ? "dash" : "hls",
+            audio: "Sub",
+            headers: plHdrs,
+            subtitles: subs
+          });
+        }
+      }
+
+      var quals = streamObj.qualities || {};
+      var order = ["2160", "1080", "720", "480", "360"];
+      for (var qi = 0; qi < order.length; qi++) {
+        var qKey = order[qi];
+        var qEntry = quals[qKey];
+        if (!qEntry || !qEntry.url) continue;
+        var sUrl = String(qEntry.url).trim();
+        if (isDecoyUrl(sUrl, qEntry)) continue;
+        var qNum = parseInt(qKey, 10) || 0;
+        var isHls = qEntry.type === "m3u8" || sUrl.toLowerCase().indexOf(".m3u8") !== -1;
+        var isMp4Dash = qEntry.type === "dash" || sUrl.toLowerCase().indexOf(".mpd") !== -1;
+        list.push({
+          url: sUrl,
+          quality: qNum,
+          qualityLabel: qNum > 0 ? (qNum + "p") : "Auto",
+          server: "VidLink",
+          format: isMp4Dash ? "dash" : (isHls ? "hls" : "mp4"),
+          audio: "Sub",
+          headers: buildQualityHeaders(sUrl, qEntry),
+          subtitles: subs
+        });
+      }
+      return list;
+    };
 
     var out = [];
-    var quals = streamObj.qualities || {};
-    var order = ["2160", "1080", "720", "480", "360"];
-    for (var qi = 0; qi < order.length; qi++) {
-      var qKey = order[qi];
-      var qEntry = quals[qKey];
-      if (!qEntry || !qEntry.url) continue;
-      var sUrl = String(qEntry.url).trim();
-      var qNum = parseInt(qKey, 10) || 0;
-      var isHls = qEntry.type === "m3u8" || sUrl.toLowerCase().indexOf(".m3u8") !== -1;
-      // hakunaymatata CDN rejects browser Referer headers with HTTP 429; mpv native UA works cleanly with empty headers.
-      var hdrs = sUrl.indexOf("hakunaymatata.com") !== -1 ? {} : { "Referer": VIDLINK_API + "/", "Origin": VIDLINK_API };
-      out.push({
-        url: sUrl,
-        quality: qNum,
-        qualityLabel: qNum > 0 ? (qNum + "p") : "Auto",
-        server: "VidLink",
-        format: isHls ? "hls" : "mp4",
-        audio: "Sub",
-        headers: hdrs,
-        subtitles: subs
+    try {
+      var payload = getJSON(epUrl, {
+        "Referer": VIDLINK_API + "/",
+        "Origin": VIDLINK_API,
+        "X-Playback-Environment": "dash-hevc"
       });
-    }
+      out = extractFromStream(payload && payload.stream ? payload.stream : null);
+    } catch (_e1) {}
 
-    if (out.length === 0 && streamObj.playlist) {
-      var plUrl = String(streamObj.playlist).trim();
-      var plHdrs = plUrl.indexOf("hakunaymatata.com") !== -1 ? {} : { "Referer": VIDLINK_API + "/", "Origin": VIDLINK_API };
-      out.push({
-        url: plUrl,
-        quality: 0,
-        qualityLabel: "Auto",
-        server: "VidLink",
-        format: "hls",
-        audio: "Sub",
-        headers: plHdrs,
-        subtitles: subs
+    if (out.length === 0) {
+      var fallbackPayload = getJSON(epUrl, {
+        "Referer": VIDLINK_API + "/",
+        "Origin": VIDLINK_API
       });
+      out = extractFromStream(fallbackPayload && fallbackPayload.stream ? fallbackPayload.stream : null);
     }
 
     if (out.length === 0) {

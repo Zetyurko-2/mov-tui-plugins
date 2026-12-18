@@ -1,7 +1,7 @@
-// @description Kuramanime (kuramanime.ing) - Indonesian hardsub anime via KuramaDrive direct MP4 (360p-1080p)
+// @description Kuramanime (kuramanime.bet) - Indonesian hardsub anime via KuramaDrive direct MP4 (360p-1080p)
 
 (function () {
-  var BASE_URL = "https://v20.kuramanime.ing";
+  var BASE_URL = "https://v21.kuramanime.bet";
   var AUTH_VALUE = "kJuHHkaqcBFXiGMHQf6bJw8YAyDcwGD8Ur";
   var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
@@ -98,7 +98,7 @@
     apiVersion: 1,
     id: "kuramanime",
     name: "Kuramanime (Hardsub ID)",
-    version: "1.0.0",
+    version: "1.0.1",
     lang: "id",
     categories: ["anime"],
     capabilities: { home: true },
@@ -253,47 +253,65 @@
         },
         timeoutMs: 12000
       });
-      var token = String(tokResp.body || "").trim();
+      var rawTok = String(tokResp.body || "").trim();
+      var token = rawTok;
+      if (rawTok.charAt(0) === "{") {
+        try {
+          var tokObj = JSON.parse(rawTok);
+          token = tokObj && tokObj.token ? String(tokObj.token).trim() : "";
+        } catch (_eTok) {
+          token = "";
+        }
+      }
       if (!token) return [];
 
-      var postUrl = epUrl + "?" + url.encode(pageTokenKey) + "=" + url.encode(token) + "&" + url.encode(serverKey) + "=kuramadrive&page=1";
-      var postResp = http.post(postUrl, {
-        headers: {
-          "User-Agent": UA,
-          "Accept": "text/html, */*; q=0.01",
-          "Content-Type": "application/x-www-form-urlencoded",
-          "X-Requested-With": "XMLHttpRequest",
-          "X-CSRF-TOKEN": csrf,
-          "Origin": BASE_URL,
-          "Referer": epUrl,
-          "Cookie": cookieHdr
-        },
-        body: "authorization=" + url.encode(AUTH_VALUE),
-        timeoutMs: 12000
-      });
-      if (postResp.status < 200 || postResp.status >= 300) return [];
-
-      var pDoc = html.parse(postResp.body || "");
+      var servers = [
+        { key: "kuramadrive", label: "KuramaDrive S1" },
+        { key: "kuramadrive-v2", label: "KuramaDrive S2" }
+      ];
       var streams = [];
       var seen = {};
-      pDoc.select("video source[src], source[src]").each(function (el) {
-        var rawSrc = decodeEntities(el.attr("src") || "");
-        if (!rawSrc || rawSrc.indexOf("http") !== 0 || seen[rawSrc]) return;
-        seen[rawSrc] = true;
-        var q = parseInt(el.attr("size") || "0", 10) || 720;
-        streams.push({
-          url: rawSrc,
-          quality: q,
-          qualityLabel: q + "p",
-          server: "KuramaDrive",
-          format: rawSrc.indexOf(".m3u8") !== -1 ? "hls" : "mp4",
-          hardsub: true,
-          headers: {
-            "User-Agent": UA,
-            "Referer": BASE_URL + "/"
-          }
-        });
-      });
+      for (var si = 0; si < servers.length; si++) {
+        var srv = servers[si];
+        try {
+          var postUrl = epUrl + "?" + url.encode(pageTokenKey) + "=" + url.encode(token) + "&" + url.encode(serverKey) + "=" + srv.key + "&page=1";
+          var postResp = http.post(postUrl, {
+            headers: {
+              "User-Agent": UA,
+              "Accept": "text/html, */*; q=0.01",
+              "Content-Type": "application/x-www-form-urlencoded",
+              "X-Requested-With": "XMLHttpRequest",
+              "X-CSRF-TOKEN": csrf,
+              "Origin": BASE_URL,
+              "Referer": epUrl,
+              "Cookie": cookieHdr
+            },
+            body: "authorization=" + url.encode(AUTH_VALUE),
+            timeoutMs: 12000
+          });
+          if (postResp.status < 200 || postResp.status >= 300) continue;
+
+          var pDoc = html.parse(postResp.body || "");
+          pDoc.select("video source[src], source[src]").each(function (el) {
+            var rawSrc = decodeEntities(el.attr("src") || "");
+            if (!rawSrc || rawSrc.indexOf("http") !== 0 || seen[rawSrc]) return;
+            seen[rawSrc] = true;
+            var q = parseInt(el.attr("size") || "0", 10) || 720;
+            streams.push({
+              url: rawSrc,
+              quality: q,
+              qualityLabel: q + "p",
+              server: srv.label,
+              format: rawSrc.indexOf(".m3u8") !== -1 ? "hls" : "mp4",
+              hardsub: true,
+              headers: {
+                "User-Agent": UA,
+                "Referer": BASE_URL + "/"
+              }
+            });
+          });
+        } catch (_eSrv) {}
+      }
 
       streams.sort(function (a, b) { return (b.quality || 0) - (a.quality || 0); });
       return streams;

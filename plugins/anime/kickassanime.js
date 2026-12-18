@@ -1,7 +1,7 @@
-// @description KickAssAnime (kaa.lt) - Soft-sub HLS/DASH anime streaming via CatStream/VidStreaming/BirdStream
+// @description KickAssAnime (kaa.al) - Soft-sub HLS/DASH anime streaming via CatStream/VidStreaming/BirdStream
 
 (function () {
-  var BASE_URL = "https://kaa.lt";
+  var BASE_URL = "https://kaa.al";
   var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36";
 
   var API_HEADERS = {
@@ -157,7 +157,7 @@
     apiVersion: 1,
     id: "kickassanime",
     name: "KickAssAnime",
-    version: "1.0.0",
+    version: "1.0.1",
     lang: "en",
     categories: ["anime"],
     capabilities: {

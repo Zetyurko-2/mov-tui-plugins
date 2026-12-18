@@ -98,7 +98,7 @@ plugin.register({
   apiVersion: 1,
   id: "moviebox",
   name: "MovieBox",
-  version: "1.0.0",
+  version: "1.0.1",
   lang: "multi",
   categories: ["movie", "series", "drama"],
   capabilities: {
@@ -260,8 +260,8 @@ plugin.register({
       if (q > 0 && seenQual[q]) return;
       if (q > 0) seenQual[q] = true;
       var isHls = fmtHint === "hls" || u.toLowerCase().indexOf(".m3u8") !== -1;
-      // hakunaymatata CDN rejects browser Referer headers with HTTP 429; mpv native UA works cleanly with empty headers.
-      var hdrs = u.indexOf("hakunaymatata.com") !== -1 ? {} : { "Referer": MB_REF + "/", "Origin": MB_REF };
+      // hakunaymatata CDN requires https://123movienow.cc/ Referer; empty or other referers trigger HTTP 429.
+      var hdrs = u.indexOf("hakunaymatata.com") !== -1 ? { "Referer": "https://123movienow.cc/", "User-Agent": USER_AGENT } : { "Referer": MB_REF + "/", "Origin": MB_REF, "User-Agent": USER_AGENT };
       out.push({
         url: u,
         quality: q,
